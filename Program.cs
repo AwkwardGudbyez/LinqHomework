@@ -145,5 +145,6 @@ Console.Clear();
 // {
 //   Console.WriteLine($"\t{name}");
 // }
-bool DkNoAlias = characters.Where(c => c.Series.Contains("Donkey Kong")).Any(c => c.Alias.Count() == 0);
-Console.WriteLine($"Are there any characters in the Donkey Kong series with no alias's? {DkNoAlias}");
+// 
+int dkNoAliasCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c => c.Alias.Count() == 0);
+Console.WriteLine($"There are {dkNoAliasCount} characters in the Donkey Kong series with no alias's");
