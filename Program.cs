@@ -109,3 +109,7 @@ Console.Clear();
 // }
 int MarioCount = characters.Where(c => c.Series.Contains("Mario")).Count(c=> c.YearCreated == 1981);
 Console.WriteLine($"There are {MarioCount} characters in the Mario series that were created in 1981");
+foreach(String? name in characters.Where(c=> c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => c.Name))
+{
+  Console.WriteLine($"\t{name}");
+}
