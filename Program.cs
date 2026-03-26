@@ -139,9 +139,11 @@ Console.Clear();
 // Console.WriteLine($"There are {marioNoAliasCount} characters in the Mario series with no alias's");
 // bool MarioNoAlias = characters.Where(c => c.Series.Contains("Mario")).Any(c => c.Alias.Count() == 0);
 // Console.WriteLine($"Are there any characters in the Mario series with no alias's? {MarioNoAlias}");
-int MarioNoAliasCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Alias.Count() == 0);
-Console.WriteLine($"There are {MarioNoAliasCount} characters in the Mario series with no alias's");
-foreach(String? name in characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count() == 0).Select(c => c.Name))
-{
-  Console.WriteLine($"\t{name}");
-}
+// int MarioNoAliasCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Alias.Count() == 0);
+// Console.WriteLine($"There are {MarioNoAliasCount} characters in the Mario series with no alias's");
+// foreach(String? name in characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count() == 0).Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+bool DkNoAlias = characters.Where(c => c.Series.Contains("Donkey Kong")).Any(c => c.Alias.Count() == 0);
+Console.WriteLine($"Are there any characters in the Donkey Kong series with no alias's? {DkNoAlias}");
