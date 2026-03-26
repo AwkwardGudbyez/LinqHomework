@@ -146,5 +146,16 @@ Console.Clear();
 //   Console.WriteLine($"\t{name}");
 // }
 // 
-int dkNoAliasCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c => c.Alias.Count() == 0);
-Console.WriteLine($"There are {dkNoAliasCount} characters in the Donkey Kong series with no alias's");
+// int dkNoAliasCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c => c.Alias.Count() == 0);
+// Console.WriteLine($"There are {dkNoAliasCount} characters in the Donkey Kong series with no alias's");
+// foreach(String? name in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count() == 0).Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+int DkWithNoAliasCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c => c.Alias.Count() == 0);
+Console.WriteLine($"There are {DkWithNoAliasCount} characters in the Donkey Kong series with no alias's"); 
+foreach(var obj in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count() == 0).Select(c => new { c.Name, c.Alias }))
+{
+  Console.WriteLine($"Name: {obj.Name}");
+  Console.WriteLine($"Alias: {(obj.Alias.Count() > 0 ? String.Join(", ", obj.Alias) : "None")}\n");
+}
