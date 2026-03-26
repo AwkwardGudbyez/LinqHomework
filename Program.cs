@@ -119,3 +119,7 @@ Console.Clear();
 //   Console.WriteLine($"\t{name}");
 int DkFirstAppearanceCount = characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Count();
 Console.WriteLine($"There are {DkFirstAppearanceCount} characters that first appeared in Donkey Kong 64");
+foreach(String? name in characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Select(c => c.Name))
+{
+  Console.WriteLine($"\t{name}");
+}
