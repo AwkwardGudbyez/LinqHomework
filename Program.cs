@@ -135,5 +135,7 @@ Console.Clear();
 //   Console.WriteLine($"Series: {String.Join(", ", obj.Series)}\n");
 // }
 // -----------------------------------------
-int marioNoAliasCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Alias.Count() == 0);
-Console.WriteLine($"There are {marioNoAliasCount} characters in the Mario series with no alias's");
+// int marioNoAliasCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Alias.Count() == 0);
+// Console.WriteLine($"There are {marioNoAliasCount} characters in the Mario series with no alias's");
+bool MarioNoAlias = characters.Where(c => c.Series.Contains("Mario")).Any(c => c.Alias.Count() == 0);
+Console.WriteLine($"Are there any characters in the Mario series with no alias's? {MarioNoAlias}");
