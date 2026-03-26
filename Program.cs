@@ -161,8 +161,10 @@ Console.Clear();
 // }
 // bool SnowmadKing = characters.Any(c => c.Alias.Contains("Snowmad King"));
 // Console.WriteLine($"Is Snowmad King a character? {SnowmadKing}");
-int Snowmad = characters.Where(c => c.Alias.Contains("Snowmad King")).Count();
-Console.WriteLine($"There are {Snowmad} characters with the alias Snowmad King");
-{
-  Console.WriteLine($"Name: {characters.Where(c => c.Alias.Contains("Snowmad King")).Select(c => c.Name).First()}");
-}
+// int Snowmad = characters.Where(c => c.Alias.Contains("Snowmad King")).Count();
+// Console.WriteLine($"There are {Snowmad} characters with the alias Snowmad King");
+// {
+//   Console.WriteLine($"Name: {characters.Where(c => c.Alias.Contains("Snowmad King")).Select(c => c.Name).First()}");
+// }
+bool winterKong = characters.Where(c => c.Alias.Contains("Winter Kong")).Any();
+Console.WriteLine($"Is Winter Kong a character? {winterKong}");
