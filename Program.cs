@@ -113,7 +113,9 @@ Console.Clear();
 // {
 //   Console.WriteLine($"\t{name}");
 // }
-int DkCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c=> c.YearCreated == 1981);
-Console.WriteLine($"There are {DkCount} characters in the Donkey Kong series that were created in 1981"); 
-foreach(String? name in characters.Where(c=> c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => c.Name))
-  Console.WriteLine($"\t{name}");
+// int DkCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c=> c.YearCreated == 1981);
+// Console.WriteLine($"There are {DkCount} characters in the Donkey Kong series that were created in 1981"); 
+// foreach(String? name in characters.Where(c=> c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => c.Name))
+//   Console.WriteLine($"\t{name}");
+int DkFirstAppearanceCount = characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Count();
+Console.WriteLine($"There are {DkFirstAppearanceCount} characters that first appeared in Donkey Kong 64");
