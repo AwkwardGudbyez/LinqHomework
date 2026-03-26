@@ -123,5 +123,5 @@ Console.Clear();
 // {
 //   Console.WriteLine($"\t{name}");
 // }
-int NoAliasCount = characters.Where(c => c.Alias.Count() == 0).Count();
-Console.WriteLine($"There are {NoAliasCount} characters that have no alias's");
+bool NoAlias = characters.Any(c => c.Alias.Count() == 0);
+Console.WriteLine($"Are there any characters with no alias's? {NoAlias}");
