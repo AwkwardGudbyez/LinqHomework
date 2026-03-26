@@ -123,5 +123,13 @@ Console.Clear();
 // {
 //   Console.WriteLine($"\t{name}");
 // }
-bool NoAlias = characters.Any(c => c.Alias.Count() == 0);
-Console.WriteLine($"Are there any characters with no alias's? {NoAlias}");
+// bool NoAlias = characters.Any(c => c.Alias.Count() == 0);
+// Console.WriteLine($"Are there any characters with no alias's? {NoAlias}");
+int charactersWithNoAliasCount = characters.Count(c => c.Alias.Count() == 0);
+Console.WriteLine($"There are {charactersWithNoAliasCount} characters with no alias's"); 
+foreach(var obj in characters.Where(c => c.Alias.Count() == 0).Select(c => new { c.Name, c.Alias, c.Series }))
+{
+  Console.WriteLine($"Name: {obj.Name}");
+  Console.WriteLine($"Alias: {(obj.Alias.Count() > 0 ? String.Join(", ", obj.Alias) : "None")}");
+  Console.WriteLine($"Series: {String.Join(", ", obj.Series)}\n");
+}
