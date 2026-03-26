@@ -101,4 +101,9 @@ Console.Clear();
 //     Console.WriteLine($"\t{character.Name}");
 //   }
 // }
-Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1981)}");
+// Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1981)}");
+// which characters were created in 1995 (name & description only)
+foreach(var obj in characters.Where(c => c.YearCreated == 1981).Select(c => new { c.Name, c.Description }))
+ {
+  Console.WriteLine($"{obj.Name} - {obj.Description}");
+}
