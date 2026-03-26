@@ -117,9 +117,11 @@ Console.Clear();
 // Console.WriteLine($"There are {DkCount} characters in the Donkey Kong series that were created in 1981"); 
 // foreach(String? name in characters.Where(c=> c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => c.Name))
 //   Console.WriteLine($"\t{name}");
-int DkFirstAppearanceCount = characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Count();
-Console.WriteLine($"There are {DkFirstAppearanceCount} characters that first appeared in Donkey Kong 64");
-foreach(String? name in characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Select(c => c.Name))
-{
-  Console.WriteLine($"\t{name}");
-}
+// int DkFirstAppearanceCount = characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Count();
+// Console.WriteLine($"There are {DkFirstAppearanceCount} characters that first appeared in Donkey Kong 64");
+// foreach(String? name in characters.Where(c => c.FirstAppearance == "Donkey Kong 64").Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+int NoAliasCount = characters.Where(c => c.Alias.Count() == 0).Count();
+Console.WriteLine($"There are {NoAliasCount} characters that have no alias's");
