@@ -107,9 +107,11 @@ Console.Clear();
 //  {
 //   Console.WriteLine($"{obj.Name} - {obj.Description}");
 // }
-int MarioCount = characters.Where(c => c.Series.Contains("Mario")).Count(c=> c.YearCreated == 1981);
-Console.WriteLine($"There are {MarioCount} characters in the Mario series that were created in 1981");
-foreach(String? name in characters.Where(c=> c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => c.Name))
-{
-  Console.WriteLine($"\t{name}");
-}
+// int MarioCount = characters.Where(c => c.Series.Contains("Mario")).Count(c=> c.YearCreated == 1981);
+// Console.WriteLine($"There are {MarioCount} characters in the Mario series that were created in 1981");
+// foreach(String? name in characters.Where(c=> c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+int DkCount = characters.Where(c => c.Series.Contains("Donkey Kong")).Count(c=> c.YearCreated == 1981);
+Console.WriteLine($"There are {DkCount} characters in the Donkey Kong series that were created in 1981"); 
