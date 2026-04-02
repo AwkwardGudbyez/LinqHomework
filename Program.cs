@@ -190,7 +190,11 @@ Console.Clear();
 // }
 // int marioKoopaCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Species == "Koopa");
 // Console.WriteLine($"There are {marioKoopaCount} Koopa characters in the Mario series");
-foreach(String? name in characters.Where(c => c.Series.Contains("Mario") && c.Species == "Koopa").Select(c => c.Name))
-{
-  Console.WriteLine($"\t{name}");
-}
+// foreach(String? name in characters.Where(c => c.Series.Contains("Mario") && c.Species == "Koopa").Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+int marioOtherCount = characters.Where(c => c.Series.Contains("Mario"))
+    .Count(c => c.Species != "Human" && c.Species != "Koopa");
+
+Console.WriteLine($"There are {marioOtherCount} non-Human/Koopa characters in the Mario series");
