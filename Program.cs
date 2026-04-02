@@ -178,7 +178,9 @@ Console.Clear();
 // }
 // int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
 // Console.WriteLine($"There are {kremlingCount} Kremling characters");
-foreach(String? name in characters.Where(c => c.Species == "Kremling").Select(c => c.Name))
-{
-  Console.WriteLine($"\t{name}");
-}
+// foreach(String? name in characters.Where(c => c.Species == "Kremling").Select(c => c.Name))
+// {
+//   Console.WriteLine($"\t{name}");
+// }
+int marioHumanCount = characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Species == "Human");
+Console.WriteLine($"There are {marioHumanCount} Human characters in the Mario series");
