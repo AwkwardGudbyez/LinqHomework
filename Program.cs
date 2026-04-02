@@ -176,5 +176,9 @@ Console.Clear();
 //   Console.WriteLine($"Name: {obj.Name}");
 //   Console.WriteLine($"Alias: {String.Join(", ", obj.Alias)}\n");
 // }
-int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
-Console.WriteLine($"There are {kremlingCount} Kremling characters");
+// int kremlingCount = characters.Where(c => c.Species == "Kremling").Count();
+// Console.WriteLine($"There are {kremlingCount} Kremling characters");
+foreach(String? name in characters.Where(c => c.Species == "Kremling").Select(c => c.Name))
+{
+  Console.WriteLine($"\t{name}");
+}
