@@ -166,5 +166,13 @@ Console.Clear();
 // {
 //   Console.WriteLine($"Name: {characters.Where(c => c.Alias.Contains("Snowmad King")).Select(c => c.Name).First()}");
 // }
-bool winterKong = characters.Where(c => c.Alias.Contains("Winter Kong")).Any();
-Console.WriteLine($"Is Winter Kong a character? {winterKong}");
+// bool winterKong = characters.Where(c => c.Alias.Contains("Winter Kong")).Any();
+// Console.WriteLine($"Is Winter Kong a character? {winterKong}");
+int winterKongCount = characters.Where(c => c.Alias.Contains("Winter Kong")).Count();
+Console.WriteLine($"There are {winterKongCount} characters with the alias Winter Kong");
+
+foreach(var obj in characters.Where(c => c.Alias.Contains("Winter Kong")).Select(c => new { c.Name, c.Alias }))
+{
+  Console.WriteLine($"Name: {obj.Name}");
+  Console.WriteLine($"Alias: {String.Join(", ", obj.Alias)}\n");
+}
