@@ -198,8 +198,14 @@ Console.Clear();
 //     .Count(c => c.Species != "Human" && c.Species != "Koopa");
 
 // Console.WriteLine($"There are {marioOtherCount} non-Human/Koopa characters in the Mario series");
+// foreach(var obj in characters
+//     .Where(c => c.Series.Contains("Mario") && c.Species != "Human" && c.Species != "Koopa")
+//     .Select(c => new { c.Name, c.Species }))
+// {
+//   Console.WriteLine($"Name: {obj.Name} - Species: {obj.Species}");
+// }
 foreach(var obj in characters
-    .Where(c => c.Series.Contains("Mario") && c.Species != "Human" && c.Species != "Koopa")
+    .Where(c => c.Series.Contains("Donkey Kong") && c.Species != "Human" && c.Species != "Kong")
     .Select(c => new { c.Name, c.Species }))
 {
   Console.WriteLine($"Name: {obj.Name} - Species: {obj.Species}");
